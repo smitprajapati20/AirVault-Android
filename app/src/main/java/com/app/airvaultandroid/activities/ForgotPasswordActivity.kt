@@ -1,6 +1,7 @@
 package com.app.airvaultandroid.activities
 
 import android.os.Bundle
+import android.view.View
 import android.util.Patterns
 import android.widget.Button
 import android.widget.EditText
@@ -21,6 +22,8 @@ class ForgotPasswordActivity : AppCompatActivity() {
 
         val btnReset = findViewById<Button>(R.id.btnReset)
         val tvBack = findViewById<TextView>(R.id.tvBackToLogin)
+
+        findViewById<View>(R.id.ivBack).setOnClickListener { finish() }
 
         btnReset.setOnClickListener {
             validateEmail()

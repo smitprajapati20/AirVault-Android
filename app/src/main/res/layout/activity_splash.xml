@@ -1,43 +1,18 @@
-<?xml version="1.0" encoding="utf-8"?>
-<LinearLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:orientation="vertical"
-    android:gravity="center"
-    android:padding="28dp"
-    android:background="@color/navy">
-
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="AIRVAULT"
-        android:textSize="38sp"
-        android:textStyle="bold"
-        android:textColor="@color/white"
-        android:letterSpacing="0.08"/>
-
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="@string/app_tagline"
-        android:textSize="14sp"
-        android:textColor="@color/white"
-        android:gravity="center"
-        android:layout_marginTop="12dp"/>
-
-    <ProgressBar
-        android:layout_width="40dp"
-        android:layout_height="40dp"
-        android:layout_marginTop="45dp"
-        android:indeterminateTint="@color/sky_blue"/>
-
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Precision. Performance. Reliability."
-        android:textColor="@color/white"
-        android:textSize="12sp"
-        android:layout_marginTop="12dp"/>
-
-</LinearLayout>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:background="#041C45" android:fitsSystemWindows="true">
+    <FrameLayout android:layout_width="match_parent" android:layout_height="300dp" android:layout_gravity="bottom">
+        <ImageView android:layout_width="match_parent" android:layout_height="match_parent" android:src="@drawable/img_splash" android:importantForAccessibility="no" android:scaleType="centerCrop"/>
+        <View android:layout_width="match_parent" android:layout_height="90dp" android:background="@drawable/bg_splash_fade"/>
+    </FrameLayout>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:layout_marginTop="80dp">
+        <ImageView android:layout_width="140dp" android:layout_height="98dp" android:src="@drawable/logo_light" android:importantForAccessibility="no" android:layout_gravity="center"/>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Air" android:textSize="48sp" android:textColor="#FFFFFF" android:gravity="center" android:textStyle="bold"/>
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Vault" android:textSize="48sp" android:textColor="#8FD0FF" android:gravity="center" android:textStyle="bold"/>
+        </LinearLayout>
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="A Precision HVAC Spares\nand Fast Trade Dispatch!" android:textSize="16sp" android:textColor="#FFFFFF" android:layout_marginTop="8dp" android:gravity="center"/>
+    </LinearLayout>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:gravity="center" android:layout_gravity="bottom" android:paddingBottom="28dp">
+        <ProgressBar android:layout_width="36dp" android:layout_height="36dp" android:indeterminateTint="#28A8F5"/>
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Loading..." android:textSize="14sp" android:textColor="#FFFFFF" android:layout_marginTop="10dp" android:gravity="center"/>
+    </LinearLayout>
+</FrameLayout>

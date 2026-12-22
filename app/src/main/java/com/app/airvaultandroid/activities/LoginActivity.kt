@@ -2,7 +2,11 @@ package com.app.airvaultandroid.activities
 
 import android.content.Intent
 import android.os.Bundle
+import android.view.View
+import android.text.method.HideReturnsTransformationMethod
+import android.text.method.PasswordTransformationMethod
 import android.util.Patterns
+import android.widget.CheckBox
 import android.widget.Button
 import android.widget.EditText
 import android.widget.TextView
@@ -25,6 +29,27 @@ class LoginActivity : AppCompatActivity() {
         val btnLogin = findViewById<Button>(R.id.btnLogin)
         val tvRegister = findViewById<TextView>(R.id.tvRegister)
         val tvForgot = findViewById<TextView>(R.id.tvForgotPassword)
+
+        findViewById<View>(R.id.btnGoogle).setOnClickListener {
+            Toast.makeText(this, "Google sign-in will be connected later.", Toast.LENGTH_SHORT).show()
+        }
+
+        val prefs = getPreferences(MODE_PRIVATE)
+        val cbRemember = findViewById<CheckBox>(R.id.cbRemember)
+        if (savedInstanceState == null) {
+            prefs.getString("email", null)?.let {
+                etEmail.setText(it)
+                cbRemember.isChecked = true
+            }
+        }
+
+        findViewById<View>(R.id.ivToggle).setOnClickListener {
+            val hidden = etPassword.transformationMethod is PasswordTransformationMethod
+            etPassword.transformationMethod =
+                if (hidden) HideReturnsTransformationMethod.getInstance()
+                else PasswordTransformationMethod.getInstance()
+            etPassword.setSelection(etPassword.text.length)
+        }
 
         btnLogin.setOnClickListener {
             validateLogin()
@@ -65,6 +90,12 @@ class LoginActivity : AppCompatActivity() {
             etPassword.requestFocus()
             return
         }
+
+        // Only the email is remembered; never store the password.
+        val editor = getPreferences(MODE_PRIVATE).edit()
+        if (findViewById<CheckBox>(R.id.cbRemember).isChecked) editor.putString("email", email)
+        else editor.remove("email")
+        editor.apply()
 
         Toast.makeText(
             this,

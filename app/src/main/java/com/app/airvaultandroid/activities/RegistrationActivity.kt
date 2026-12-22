@@ -2,6 +2,7 @@ package com.app.airvaultandroid.activities
 
 import android.content.Intent
 import android.os.Bundle
+import android.view.View
 import android.util.Patterns
 import android.widget.Button
 import android.widget.EditText
@@ -28,6 +29,12 @@ class RegistrationActivity : AppCompatActivity() {
 
         val btnRegister = findViewById<Button>(R.id.btnRegister)
         val tvLogin = findViewById<TextView>(R.id.tvLogin)
+
+        findViewById<View>(R.id.btnGoogle).setOnClickListener {
+            Toast.makeText(this, "Google sign-in will be connected later.", Toast.LENGTH_SHORT).show()
+        }
+
+        findViewById<View>(R.id.ivBack).setOnClickListener { finish() }
 
         btnRegister.setOnClickListener {
             validateRegistration()
