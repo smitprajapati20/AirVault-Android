@@ -9,6 +9,7 @@ import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import com.app.airvaultandroid.R
+import com.app.airvaultandroid.services.SessionManager
 
 class ForgotPasswordActivity : AppCompatActivity() {
 
@@ -46,10 +47,17 @@ class ForgotPasswordActivity : AppCompatActivity() {
             return
         }
 
-        Toast.makeText(
-            this,
-            "Email validated. Firebase reset will be connected later.",
-            Toast.LENGTH_SHORT
-        ).show()
+        val button = findViewById<Button>(R.id.btnReset)
+        button.isEnabled = false
+
+        SessionManager().resetPassword(email) { error ->
+            if (isFinishing || isDestroyed) return@resetPassword
+            button.isEnabled = true
+            Toast.makeText(
+                this,
+                error ?: "If this email is registered, a reset link has been sent.",
+                Toast.LENGTH_LONG
+            ).show()
+        }
     }
 }

@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "584964010510",
+    "project_id": "airvault-8ac4c",
+    "storage_bucket": "airvault-8ac4c.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:584964010510:android:44f78409c25634e104825f",
+        "android_client_info": {
+          "package_name": "com.app.airvaultandroid"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCpXUe-YUIJpcb7Q-p17jTHtOfd6JMX0KA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -2,6 +2,8 @@ package com.app.airvaultandroid.activities
 
 import android.content.Intent
 import android.os.Bundle
+import com.app.airvaultandroid.services.SessionManager
+import com.app.airvaultandroid.utils.NavigationManager
 import android.view.View
 import android.util.Patterns
 import android.widget.Button
@@ -84,10 +86,16 @@ class RegistrationActivity : AppCompatActivity() {
             return
         }
 
-        Toast.makeText(
-            this,
-            "Validation successful. Firebase registration will be connected later.",
-            Toast.LENGTH_SHORT
-        ).show()
+        val button = findViewById<Button>(R.id.btnRegister)
+        button.isEnabled = false
+        button.text = "Creating account..."
+
+        SessionManager().register(name, email, password) { user, error ->
+            if (isFinishing || isDestroyed) return@register
+            button.isEnabled = true
+            button.text = "Register"
+            if (user != null) NavigationManager.openHome(this, user)
+            else Toast.makeText(this, error, Toast.LENGTH_LONG).show()
+        }
     }
 }

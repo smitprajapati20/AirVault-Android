@@ -1,41 +1,262 @@
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true" android:background="#F7F9FF" android:fitsSystemWindows="true">
-    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
-        <FrameLayout android:layout_width="match_parent" android:layout_height="150dp">
-            <ImageView android:layout_width="match_parent" android:layout_height="match_parent" android:src="@drawable/img_login" android:importantForAccessibility="no" android:scaleType="centerCrop"/>
-            <ImageView android:layout_width="match_parent" android:layout_height="60dp" android:src="@drawable/wave_header" android:importantForAccessibility="no" android:scaleType="fitXY" android:layout_gravity="bottom"/>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F7F9FF"
+    android:fillViewport="true"
+    android:fitsSystemWindows="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="150dp">
+
+            <ImageView
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:importantForAccessibility="no"
+                android:scaleType="centerCrop"
+                android:src="@drawable/img_login" />
+
+            <ImageView
+                android:layout_width="match_parent"
+                android:layout_height="60dp"
+                android:layout_gravity="bottom"
+                android:importantForAccessibility="no"
+                android:scaleType="fitXY"
+                android:src="@drawable/wave_header" />
         </FrameLayout>
-        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:paddingStart="24dp" android:paddingEnd="24dp">
-            <ImageView android:layout_width="72dp" android:layout_height="50dp" android:src="@drawable/logo_dark" android:importantForAccessibility="no" android:layout_gravity="center"/>
-            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center">
-                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Air" android:textSize="28sp" android:textColor="#05265C" android:gravity="center" android:textStyle="bold"/>
-                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Vault" android:textSize="28sp" android:textColor="#0F5CB8" android:gravity="center" android:textStyle="bold"/>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingStart="24dp"
+            android:paddingEnd="24dp">
+
+            <ImageView
+                android:layout_width="72dp"
+                android:layout_height="50dp"
+                android:layout_gravity="center"
+                android:importantForAccessibility="no"
+                android:src="@drawable/logo_dark" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:text="Air"
+                    android:textColor="#05265C"
+                    android:textSize="28sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:text="Vault"
+                    android:textColor="#0F5CB8"
+                    android:textSize="28sp"
+                    android:textStyle="bold" />
             </LinearLayout>
-            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Welcome Back!" android:textSize="26sp" android:textColor="#0A1438" android:layout_marginTop="10dp" android:gravity="center" android:textStyle="bold"/>
-            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Sign in to continue" android:textSize="14sp" android:textColor="#0A1438" android:layout_marginBottom="8dp" android:gravity="center"/>
-            <EditText android:layout_width="match_parent" android:layout_height="52dp" android:id="@+id/etEmail" android:hint="Email Address" android:inputType="textEmailAddress" android:drawableStart="@drawable/ic_mail" android:drawablePadding="14dp" android:paddingStart="14dp" android:paddingEnd="48dp" android:textSize="14sp" android:textColor="#0A1438" android:textColorHint="#6B7195" android:background="@drawable/bg_input" android:layout_marginTop="10dp"/>
-            <FrameLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp">
-                <EditText android:layout_width="match_parent" android:layout_height="52dp" android:id="@+id/etPassword" android:hint="Password" android:inputType="textPassword" android:drawableStart="@drawable/ic_lock" android:drawablePadding="14dp" android:paddingStart="14dp" android:paddingEnd="48dp" android:textSize="14sp" android:textColor="#0A1438" android:textColorHint="#6B7195" android:background="@drawable/bg_input"/>
-                <ImageView android:layout_width="48dp" android:layout_height="52dp" android:src="@drawable/ic_eye" android:id="@+id/ivToggle" android:padding="13dp" android:layout_gravity="end" android:contentDescription="Show or hide password"/>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:gravity="center"
+                android:text="Welcome Back!"
+                android:textColor="#0A1438"
+                android:textSize="26sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="8dp"
+                android:gravity="center"
+                android:text="Sign in to continue"
+                android:textColor="#0A1438"
+                android:textSize="14sp" />
+
+            <EditText
+                android:id="@+id/etEmail"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:layout_marginTop="10dp"
+                android:background="@drawable/bg_input"
+                android:drawableStart="@drawable/ic_mail"
+                android:drawablePadding="14dp"
+                android:hint="Email Address"
+                android:inputType="textEmailAddress"
+                android:paddingStart="14dp"
+                android:paddingEnd="48dp"
+                android:textColor="#0A1438"
+                android:textColorHint="#6B7195"
+                android:textSize="14sp" />
+
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp">
+
+                <EditText
+                    android:id="@+id/etPassword"
+                    android:layout_width="match_parent"
+                    android:layout_height="52dp"
+                    android:background="@drawable/bg_input"
+                    android:drawableStart="@drawable/ic_lock"
+                    android:drawablePadding="14dp"
+                    android:hint="Password"
+                    android:inputType="textPassword"
+                    android:paddingStart="14dp"
+                    android:paddingEnd="48dp"
+                    android:textColor="#0A1438"
+                    android:textColorHint="#6B7195"
+                    android:textSize="14sp" />
+
+                <ImageView
+                    android:id="@+id/ivToggle"
+                    android:layout_width="48dp"
+                    android:layout_height="52dp"
+                    android:layout_gravity="end"
+                    android:contentDescription="Show or hide password"
+                    android:padding="13dp"
+                    android:src="@drawable/ic_eye" />
             </FrameLayout>
-            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical">
-                <CheckBox android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:id="@+id/cbRemember" android:text="Remember Me" android:textSize="13sp" android:textColor="#0A1438"/>
-                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Forgot Password?" android:textSize="13sp" android:textColor="#0B5ED7" android:id="@+id/tvForgotPassword" android:paddingTop="12dp" android:paddingBottom="12dp" android:gravity="center" android:textStyle="bold"/>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical">
+
+                <CheckBox
+                    android:id="@+id/cbRemember"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Remember Me"
+                    android:textColor="#0A1438"
+                    android:textSize="13sp" />
+
+                <TextView
+                    android:id="@+id/tvForgotPassword"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:paddingTop="12dp"
+                    android:paddingBottom="12dp"
+                    android:text="Forgot Password?"
+                    android:textColor="#0B5ED7"
+                    android:textSize="13sp"
+                    android:textStyle="bold" />
             </LinearLayout>
-            <Button android:layout_width="match_parent" android:layout_height="50dp" android:id="@+id/btnLogin" android:text="Login" android:textAllCaps="false" android:textStyle="bold" android:textSize="15sp" android:textColor="#FFFFFF" android:background="@drawable/bg_primary_button"/>
-            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:layout_marginTop="14dp" android:layout_marginBottom="14dp">
-                <View android:layout_width="0dp" android:layout_height="1dp" android:layout_weight="1" android:background="#C9CFE6"/>
-                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="OR" android:textSize="12sp" android:textColor="#0A1438" android:paddingStart="12dp" android:paddingEnd="12dp" android:gravity="center"/>
-                <View android:layout_width="0dp" android:layout_height="1dp" android:layout_weight="1" android:background="#C9CFE6"/>
+
+            <Button
+                android:id="@+id/btnLogin"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:background="@drawable/bg_primary_button"
+                android:text="Login"
+                android:textAllCaps="false"
+                android:textColor="#FFFFFF"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:layout_marginBottom="14dp"
+                android:gravity="center_vertical">
+
+                <View
+                    android:layout_width="0dp"
+                    android:layout_height="1dp"
+                    android:layout_weight="1"
+                    android:background="#C9CFE6" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:paddingStart="12dp"
+                    android:paddingEnd="12dp"
+                    android:text="OR"
+                    android:textColor="#0A1438"
+                    android:textSize="12sp" />
+
+                <View
+                    android:layout_width="0dp"
+                    android:layout_height="1dp"
+                    android:layout_weight="1"
+                    android:background="#C9CFE6" />
             </LinearLayout>
-            <LinearLayout android:layout_width="match_parent" android:layout_height="48dp" android:id="@+id/btnGoogle" android:gravity="center" android:background="@drawable/bg_input" android:clickable="true" android:focusable="true">
-                <ImageView android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@drawable/ic_google" android:importantForAccessibility="no"/>
-                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Continue with Google" android:textSize="14sp" android:textColor="#0A1438" android:paddingStart="12dp" android:gravity="center" android:textStyle="bold"/>
+
+            <LinearLayout
+                android:id="@+id/btnGoogle"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:background="@drawable/bg_input"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center">
+
+                <ImageView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_google" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:paddingStart="12dp"
+                    android:text="Continue with Google"
+                    android:textColor="#0A1438"
+                    android:textSize="14sp"
+                    android:textStyle="bold" />
             </LinearLayout>
-            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center" android:layout_marginTop="10dp">
-                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Don\'t have an account?" android:textSize="13sp" android:textColor="#0A1438" android:gravity="center"/>
-                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Register" android:textSize="13sp" android:textColor="#0B5ED7" android:id="@+id/tvRegister" android:padding="6dp" android:gravity="center" android:textStyle="bold"/>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:gravity="center">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:text="Don\'t have an account?"
+                    android:textColor="#0A1438"
+                    android:textSize="13sp" />
+
+                <TextView
+                    android:id="@+id/tvRegister"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:padding="6dp"
+                    android:text="Register"
+                    android:textColor="#0B5ED7"
+                    android:textSize="13sp"
+                    android:textStyle="bold" />
             </LinearLayout>
         </LinearLayout>
-        <View android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"/>
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1" />
     </LinearLayout>
 </ScrollView>

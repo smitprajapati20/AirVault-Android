@@ -2,6 +2,8 @@ package com.app.airvaultandroid.activities
 
 import android.content.Intent
 import android.os.Bundle
+import com.app.airvaultandroid.services.SessionManager
+import com.app.airvaultandroid.utils.NavigationManager
 import android.view.View
 import android.text.method.HideReturnsTransformationMethod
 import android.text.method.PasswordTransformationMethod
@@ -97,10 +99,16 @@ class LoginActivity : AppCompatActivity() {
         else editor.remove("email")
         editor.apply()
 
-        Toast.makeText(
-            this,
-            "Validation successful. Firebase login will be connected later.",
-            Toast.LENGTH_SHORT
-        ).show()
+        val button = findViewById<Button>(R.id.btnLogin)
+        button.isEnabled = false
+        button.text = "Signing in..."
+
+        SessionManager().login(email, password) { user, error ->
+            if (isFinishing || isDestroyed) return@login
+            button.isEnabled = true
+            button.text = "Login"
+            if (user != null) NavigationManager.openHome(this, user)
+            else Toast.makeText(this, error, Toast.LENGTH_LONG).show()
+        }
     }
 }

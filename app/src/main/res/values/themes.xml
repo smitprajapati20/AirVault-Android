@@ -22,4 +22,10 @@
         <item name="android:windowLightStatusBar">false</item>
         <item name="android:windowBackground">#041C45</item>
     </style>
+    <style name="Theme.AirVault.Dashboard" parent="Theme.MaterialComponents.Light.NoActionBar">
+        <item name="colorPrimary">#05306A</item>
+        <item name="android:statusBarColor">#F7F9FF</item>
+        <item name="android:windowLightStatusBar">true</item>
+    </style>
+
 </resources>
