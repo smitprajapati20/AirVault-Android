@@ -38,10 +38,6 @@
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity
-            android:name=".activities.Dashboard"
-            android:exported="false"
-            android:windowSoftInputMode="adjustResize" />
-        <activity
             android:name=".activities.AdminDashboardActivity"
             android:exported="false"
             android:theme="@style/Theme.AirVault.Dashboard" />
