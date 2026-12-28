@@ -16,6 +16,11 @@ import com.app.airvaultandroid.services.UserService
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
+import android.content.Intent
+import android.widget.AdapterView
+import android.widget.EditText
+import android.widget.Spinner
+import androidx.core.widget.doAfterTextChanged
 
 abstract class BaseDashboardActivity(
     private val role: Role,
@@ -29,6 +34,7 @@ abstract class BaseDashboardActivity(
 
         val nav = findViewById<BottomNavigationView>(R.id.bottomNav)
         nav.inflateMenu(menu)
+        setupFilters()
         findViewById<View>(R.id.btnLogout).visibility = View.GONE
         findViewById<TextView>(R.id.tvHeader).text = header
         findViewById<TextView>(R.id.tvContent).text = "Loading..."
@@ -55,9 +61,9 @@ abstract class BaseDashboardActivity(
         }
     }
 
+    private var loadedUsers: List<User>? = null
+
     private fun show(id: Int, section: String, user: User) {
-        findViewById<LinearLayout>(R.id.listUsers).removeAllViews()
-        if (id == R.id.nav_users) loadUsers()
         val profile = id == R.id.nav_profile
         findViewById<TextView>(R.id.tvHeader).text = if (profile) "My Profile" else header
         findViewById<TextView>(R.id.tvContent).text =
@@ -65,45 +71,86 @@ abstract class BaseDashboardActivity(
                     user.role.name.replace('_', ' ') + "\n\nStatus: Active"
             else "$section\n\nNothing to show yet."
         findViewById<View>(R.id.btnLogout).visibility = if (profile) View.VISIBLE else View.GONE
+        findViewById<View>(R.id.boxFilters).visibility =
+            if (id == R.id.nav_users) View.VISIBLE else View.GONE
+        findViewById<LinearLayout>(R.id.listUsers).removeAllViews()
+        if (id == R.id.nav_users) loadUsers()
+    }
+
+    // Reload after returning from the detail page.
+    override fun onRestart() {
+        super.onRestart()
+        val nav = findViewById<BottomNavigationView>(R.id.bottomNav)
+        if (nav.selectedItemId == R.id.nav_users) loadUsers()
+    }
+
+    private fun setupFilters() {
+        findViewById<EditText>(R.id.etSearch).doAfterTextChanged { renderUsers() }
+        val listener = object : AdapterView.OnItemSelectedListener {
+            override fun onItemSelected(p: AdapterView<*>?, v: View?, position: Int, id: Long) =
+                renderUsers()
+            override fun onNothingSelected(p: AdapterView<*>?) {}
+        }
+        findViewById<Spinner>(R.id.spRole).onItemSelectedListener = listener
+        findViewById<Spinner>(R.id.spStatus).onItemSelectedListener = listener
     }
 
     private fun loadUsers() {
-        val status = findViewById<TextView>(R.id.tvContent)
-        status.text = "Loading users..."
+        loadedUsers = null
+        findViewById<LinearLayout>(R.id.listUsers).removeAllViews()
+        findViewById<TextView>(R.id.tvContent).text = "Loading users..."
 
         UserService().allUsers { users, error ->
             val nav = findViewById<BottomNavigationView>(R.id.bottomNav)
-            // Ignore the result if the admin has already left this tab.
             if (isFinishing || isDestroyed || nav.selectedItemId != R.id.nav_users) return@allUsers
+            loadedUsers = users
+            if (users == null) findViewById<TextView>(R.id.tvContent).text = error
+            else renderUsers()
+        }
+    }
 
-            val list = findViewById<LinearLayout>(R.id.listUsers)
-            list.removeAllViews()
-            if (users == null) {
-                status.text = error
-                return@allUsers
-            }
-            status.text = "Users shown: ${users.size}"
+    private fun renderUsers() {
+        val users = loadedUsers ?: return
+        val nav = findViewById<BottomNavigationView>(R.id.bottomNav)
+        if (nav.selectedItemId != R.id.nav_users) return
 
-            val dateFormat = SimpleDateFormat("dd MMM yyyy", Locale.getDefault())
-            for (user in users) {
-                val row = layoutInflater.inflate(R.layout.item_user, list, false)
-                row.findViewById<TextView>(R.id.tvName).text = user.name
-                row.findViewById<TextView>(R.id.tvEmail).text = user.email
-                row.findViewById<TextView>(R.id.tvInfo).text =
-                    user.role.name.replace('_', ' ') +
-                            (if (user.active) " | Active" else " | Disabled") +
-                            "\nRegistered: " + dateFormat.format(Date(user.createdAt))
-                list.addView(row)
+        val query = findViewById<EditText>(R.id.etSearch).text.toString().trim()
+        val roleFilter = findViewById<Spinner>(R.id.spRole).selectedItemPosition
+        val statusFilter = findViewById<Spinner>(R.id.spStatus).selectedItemPosition
+
+        val shown = users.filter {
+            it.role != Role.ADMIN &&
+                    (it.name.contains(query, true) || it.email.contains(query, true)) &&
+                    (roleFilter != 1 || it.role == Role.CUSTOMER) &&
+                    (roleFilter != 2 || it.role == Role.WAREHOUSE_STAFF) &&
+                    (statusFilter != 1 || it.active) &&
+                    (statusFilter != 2 || !it.active)
+        }
+
+        findViewById<TextView>(R.id.tvContent).text =
+            if (shown.isEmpty()) "No users found." else "Users shown: ${shown.size}"
+
+        val list = findViewById<LinearLayout>(R.id.listUsers)
+        list.removeAllViews()
+        for (user in shown) {
+            val row = layoutInflater.inflate(R.layout.item_user, list, false)
+            row.findViewById<TextView>(R.id.tvName).text = user.name
+            row.findViewById<TextView>(R.id.tvEmail).text = user.email
+            row.findViewById<TextView>(R.id.tvInfo).text =
+                user.role.name.replace('_', ' ') + if (user.active) " | Active" else " | Suspended"
+            row.setOnClickListener {
+                startActivity(
+                    Intent(this, UserDetailActivity::class.java).putExtra("uid", user.uid)
+                )
             }
+            list.addView(row)
         }
     }
 }
-
 class AdminDashboardActivity :
     BaseDashboardActivity(Role.ADMIN, "Admin Dashboard", R.menu.menu_admin)
 
 class CustomerDashboardActivity :
     BaseDashboardActivity(Role.CUSTOMER, "Customer Dashboard", R.menu.menu_customer)
-
 class StaffDashboardActivity :
     BaseDashboardActivity(Role.WAREHOUSE_STAFF, "Warehouse Dashboard", R.menu.menu_staff)

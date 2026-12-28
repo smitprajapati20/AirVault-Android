@@ -49,7 +49,10 @@
             android:name=".activities.StaffDashboardActivity"
             android:exported="false"
             android:theme="@style/Theme.AirVault.Dashboard" />
+        <activity
+            android:name=".activities.UserDetailActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
     </application>
-
 
 </manifest>

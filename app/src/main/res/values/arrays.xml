@@ -1,0 +1,12 @@
+<resources>
+    <string-array name="role_filters">
+        <item>All roles</item>
+        <item>Customers</item>
+        <item>Staff</item>
+    </string-array>
+    <string-array name="status_filters">
+        <item>All statuses</item>
+        <item>Active</item>
+        <item>Suspended</item>
+    </string-array>
+</resources>

@@ -28,6 +28,36 @@
             android:orientation="vertical"
             android:padding="20dp">
 
+            <LinearLayout
+                android:id="@+id/boxFilters"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <EditText
+                    android:id="@+id/etSearch"
+                    android:layout_width="match_parent"
+                    android:layout_height="52dp"
+                    android:background="@drawable/bg_input"
+                    android:hint="Search name or email"
+                    android:inputType="text"
+                    android:paddingStart="14dp"
+                    android:paddingEnd="14dp" />
+
+                <Spinner
+                    android:id="@+id/spRole"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:entries="@array/role_filters" />
+
+                <Spinner
+                    android:id="@+id/spStatus"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:entries="@array/status_filters" />
+            </LinearLayout>
+
             <TextView
                 android:id="@+id/tvContent"
                 android:layout_width="match_parent"

@@ -7,5 +7,6 @@ data class User(
     val email: String,
     val role: Role,
     val active: Boolean,
-    val createdAt: Long
+    val createdAt: Long,
+    val uid: String = ""
 )
