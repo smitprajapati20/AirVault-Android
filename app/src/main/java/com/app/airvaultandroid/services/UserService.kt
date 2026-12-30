@@ -2,10 +2,12 @@ package com.app.airvaultandroid.services
 
 import com.app.airvaultandroid.models.Role
 import com.app.airvaultandroid.models.User
+import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.DocumentSnapshot
 import com.google.firebase.firestore.FirebaseFirestore
 import com.google.firebase.firestore.Query
 import com.google.firebase.firestore.Source
+import kotlin.collections.get
 
 class UserService {
 
@@ -27,9 +29,9 @@ class UserService {
     }
 
     // A transaction fails when offline, instead of waiting forever.
-    fun setActive(uid: String, active: Boolean, onResult: (Boolean) -> Unit) {
+    fun update(uid: String, field: String, value: String, onResult: (Boolean) -> Unit) {
         db.runTransaction {
-            it.update(users.document(uid), "status", if (active) "active" else "suspended")
+            it.update(users.document(uid), field, value)
             true
         }
             .addOnSuccessListener { onResult(true) }
@@ -48,4 +50,21 @@ class UserService {
         doc.getTimestamp("createdAt")?.toDate()?.time ?: 0L,
         doc.id
     )
+
+    private fun myDocument() = users.document(FirebaseAuth.getInstance().currentUser!!.uid)
+
+    fun myProfile(onResult: (DocumentSnapshot?) -> Unit) {
+        myDocument().get(Source.SERVER)
+            .addOnSuccessListener { onResult(it) }
+            .addOnFailureListener { onResult(null) }
+    }
+
+    fun saveProfile(name: String, phone: String, address: String, onResult: (Boolean) -> Unit) {
+        db.runTransaction {
+            it.update(myDocument(), "name", name, "phone", phone, "address", address)
+            true
+        }
+            .addOnSuccessListener { onResult(true) }
+            .addOnFailureListener { onResult(false) }
+    }
 }
