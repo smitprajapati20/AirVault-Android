@@ -23,9 +23,9 @@ class UserDetailActivity : AppCompatActivity() {
 
     private fun load(uid: String) {
         val detail = findViewById<TextView>(R.id.tvDetail)
-        val button = findViewById<Button>(R.id.btnStatus)
         detail.text = "Loading..."
-        button.visibility = View.GONE
+        findViewById<Button>(R.id.btnStatus).visibility = View.GONE
+        findViewById<Button>(R.id.btnRole).visibility = View.GONE
 
         UserService().user(uid) { user ->
             if (isFinishing || isDestroyed) return@user
@@ -38,27 +38,36 @@ class UserDetailActivity : AppCompatActivity() {
                     "Status: ${if (user.active) "Active" else "Suspended"}\n\n" +
                     "Registered: ${DateFormat.getDateInstance().format(Date(user.createdAt))}"
 
+            // Admin accounts are protected: no buttons.
             if (user.role == Role.ADMIN) return@user
-            val action = if (user.active) "Suspend" else "Activate"
-            button.text = "$action account"
-            button.isEnabled = true
-            button.visibility = View.VISIBLE
-            button.setOnClickListener {
-                AlertDialog.Builder(this)
-                    .setMessage("$action ${user.name}?")
-                    .setPositiveButton(action) { _, _ ->
-                        button.isEnabled = false
-                        UserService().setActive(uid, !user.active) { success ->
-                            if (isFinishing || isDestroyed) return@setActive
-                            if (!success) Toast.makeText(
-                                this, "Update failed. Check your internet.", Toast.LENGTH_LONG
-                            ).show()
-                            load(uid)
-                        }
-                    }
-                    .setNegativeButton("Cancel", null)
-                    .show()
-            }
+
+            if (user.active) showAction(R.id.btnStatus, "Suspend account", uid, "status", "suspended")
+            else showAction(R.id.btnStatus, "Activate account", uid, "status", "active")
+
+            if (user.role == Role.CUSTOMER) showAction(R.id.btnRole, "Make staff", uid, "role", "staff")
+            else showAction(R.id.btnRole, "Make customer", uid, "role", "customer")
         }
     }
+
+    private fun showAction(buttonId: Int, label: String, uid: String, field: String, value: String) {
+        val button = findViewById<Button>(buttonId)
+        button.text = label
+        button.isEnabled = true
+        button.visibility = View.VISIBLE
+        button.setOnClickListener {
+            AlertDialog.Builder(this)
+                .setMessage("$label?")
+                .setPositiveButton("Yes") { _, _ ->
+                    button.isEnabled = false
+                    UserService().update(uid, field, value) { success ->
+                        if (isFinishing || isDestroyed) return@update
+                        if (!success) Toast.makeText(this, "Update failed.", Toast.LENGTH_LONG).show()
+                        load(uid)
+                    }
+                }
+                .setNegativeButton("Cancel", null)
+                .show()
+        }
+    }
+
 }

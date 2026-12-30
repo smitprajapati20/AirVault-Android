@@ -67,7 +67,7 @@ abstract class BaseDashboardActivity(
         val profile = id == R.id.nav_profile
         findViewById<TextView>(R.id.tvHeader).text = if (profile) "My Profile" else header
         findViewById<TextView>(R.id.tvContent).text =
-            if (profile) "Name: ${user.name}\n\nEmail: ${user.email}\n\nRole: " +
+            if (profile) "Email: ${user.email}\n\nRole: " +
                     user.role.name.replace('_', ' ') + "\n\nStatus: Active"
             else "$section\n\nNothing to show yet."
         findViewById<View>(R.id.btnLogout).visibility = if (profile) View.VISIBLE else View.GONE
@@ -75,6 +75,10 @@ abstract class BaseDashboardActivity(
             if (id == R.id.nav_users) View.VISIBLE else View.GONE
         findViewById<LinearLayout>(R.id.listUsers).removeAllViews()
         if (id == R.id.nav_users) loadUsers()
+
+        val edit = findViewById<View>(R.id.btnEditProfile)
+        edit.visibility = if (profile && user.role != Role.ADMIN) View.VISIBLE else View.GONE
+        edit.setOnClickListener { startActivity(Intent(this, ProfileActivity::class.java)) }
     }
 
     // Reload after returning from the detail page.
