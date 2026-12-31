@@ -18,6 +18,7 @@ import java.util.Date
 import java.util.Locale
 import android.content.Intent
 import android.widget.AdapterView
+import android.widget.Button
 import android.widget.EditText
 import android.widget.Spinner
 import androidx.core.widget.doAfterTextChanged
@@ -79,6 +80,13 @@ abstract class BaseDashboardActivity(
         val edit = findViewById<View>(R.id.btnEditProfile)
         edit.visibility = if (profile && user.role != Role.ADMIN) View.VISIBLE else View.GONE
         edit.setOnClickListener { startActivity(Intent(this, ProfileActivity::class.java)) }
+
+        val trade = findViewById<Button>(R.id.btnTrade)
+        trade.visibility = edit.visibility
+        trade.setOnClickListener { startActivity(Intent(this, TradeActivity::class.java)) }
+        if (profile && user.role != Role.ADMIN) UserService().myProfile { doc ->
+            if (doc != null) trade.text = "Trade profile: ${UserService().tradeStatus(doc)}"
+        }
     }
 
     // Reload after returning from the detail page.
@@ -86,6 +94,12 @@ abstract class BaseDashboardActivity(
         super.onRestart()
         val nav = findViewById<BottomNavigationView>(R.id.bottomNav)
         if (nav.selectedItemId == R.id.nav_users) loadUsers()
+        if (nav.selectedItemId == R.id.nav_profile) {
+            UserService().myProfile { doc ->
+                if (doc != null) findViewById<Button>(R.id.btnTrade).text =
+                    "Trade profile: ${UserService().tradeStatus(doc)}"
+            }
+        }
     }
 
     private fun setupFilters() {

@@ -81,6 +81,14 @@
                 android:text="Edit profile"
                 android:visibility="gone" />
 
+            <Button
+                android:id="@+id/btnTrade"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="Trade profile"
+                android:visibility="gone" />
+
             <Button android:id="@+id/btnLogout"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"

@@ -67,4 +67,19 @@ class UserService {
             .addOnSuccessListener { onResult(true) }
             .addOnFailureListener { onResult(false) }
     }
+
+    fun saveTrade(data: Map<String, Any>, onResult: (Boolean) -> Unit) {
+        db.runTransaction {
+            it.update(myDocument(), data)
+            true
+        }
+            .addOnSuccessListener { onResult(true) }
+            .addOnFailureListener { onResult(false) }
+    }
+
+    fun tradeStatus(doc: DocumentSnapshot): String {
+        val fields = listOf("companyName", "abn", "licence", "workshop")
+        val done = fields.count { !doc.getString(it).isNullOrBlank() }
+        return if (done == 4) "Complete" else "Incomplete ($done of 4)"
+    }
 }

@@ -1,0 +1,54 @@
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F7F9FF"
+    android:fitsSystemWindows="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <TextView
+            android:id="@+id/tvStatus"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingBottom="12dp" />
+
+        <EditText
+            android:id="@+id/etCompany"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Company name"
+            android:inputType="textCapWords" />
+
+        <EditText
+            android:id="@+id/etAbn"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="ABN (11 digits)"
+            android:inputType="phone" />
+
+        <EditText
+            android:id="@+id/etLicence"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Refrigeration licence number"
+            android:inputType="textCapCharacters" />
+
+        <EditText
+            android:id="@+id/etWorkshop"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Workshop address"
+            android:inputType="textPostalAddress" />
+
+        <Button
+            android:id="@+id/btnSave"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:enabled="false"
+            android:text="Save" />
+    </LinearLayout>
+</ScrollView>
