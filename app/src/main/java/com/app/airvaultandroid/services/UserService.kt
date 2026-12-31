@@ -7,8 +7,7 @@ import com.google.firebase.firestore.DocumentSnapshot
 import com.google.firebase.firestore.FirebaseFirestore
 import com.google.firebase.firestore.Query
 import com.google.firebase.firestore.Source
-import kotlin.collections.get
-
+import com.google.firebase.firestore.AggregateSource
 class UserService {
 
     private val db = FirebaseFirestore.getInstance()
@@ -81,5 +80,15 @@ class UserService {
         val fields = listOf("companyName", "abn", "licence", "workshop")
         val done = fields.count { !doc.getString(it).isNullOrBlank() }
         return if (done == 4) "Complete" else "Incomplete ($done of 4)"
+    }
+
+    // count() is cheap: it doesn't download the users.
+    fun activeCount(role: String, onResult: (Long?) -> Unit) {
+        users.whereEqualTo("role", role)
+            .whereEqualTo("status", "active")
+            .count()
+            .get(AggregateSource.SERVER)
+            .addOnSuccessListener { onResult(it.count) }
+            .addOnFailureListener { onResult(null) }
     }
 }

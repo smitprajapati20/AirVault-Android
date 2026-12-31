@@ -87,6 +87,33 @@ abstract class BaseDashboardActivity(
         if (profile && user.role != Role.ADMIN) UserService().myProfile { doc ->
             if (doc != null) trade.text = "Trade profile: ${UserService().tradeStatus(doc)}"
         }
+
+        val isAdmin = user.role == Role.ADMIN
+        val refresh = findViewById<Button>(R.id.btnRefresh)
+        refresh.visibility =
+            if (isAdmin && (id == R.id.nav_home || id == R.id.nav_users)) View.VISIBLE else View.GONE
+        refresh.setOnClickListener { show(id, section, user) }
+        if (isAdmin && id == R.id.nav_home) loadCounts()
+    }
+
+    private fun loadCounts() {
+        val text = findViewById<TextView>(R.id.tvContent)
+        text.text = "Loading counts..."
+
+        UserService().activeCount("customer") { customers ->
+            UserService().activeCount("staff") { staff ->
+                val nav = findViewById<BottomNavigationView>(R.id.bottomNav)
+                // Don't overwrite another tab.
+                if (nav.selectedItemId == R.id.nav_home) {
+                    text.text = when {
+                        customers == null || staff == null ->
+                            "Could not load counts. Check your internet and tap Refresh."
+                        customers == 0L && staff == 0L -> "No active customers or staff yet."
+                        else -> "Active customers: $customers\n\nActive staff: $staff"
+                    }
+                }
+            }
+        }
     }
 
     // Reload after returning from the detail page.

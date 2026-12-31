@@ -41,8 +41,15 @@ class SessionManager {
                     )
                 }
             }
-            .addOnFailureListener { onResult(null, message(it)) }
-    }
+            .addOnFailureListener {
+                val code = (it as? FirebaseFirestoreException)?.code
+                if (code == FirebaseFirestoreException.Code.PERMISSION_DENIED) {
+                    logout()
+                    onResult(null, "This account is suspended.")
+                } else {
+                    onResult(null, message(it))
+                }
+            }    }
 
     fun login(email: String, password: String, onResult: (User?, String?) -> Unit) {
         auth.signInWithEmailAndPassword(email, password)
