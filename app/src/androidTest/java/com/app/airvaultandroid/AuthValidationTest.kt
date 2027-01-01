@@ -13,6 +13,8 @@ import androidx.test.espresso.matcher.ViewMatchers.withId
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.app.airvaultandroid.activities.LoginActivity
 import com.app.airvaultandroid.activities.RegistrationActivity
+import androidx.test.espresso.matcher.ViewMatchers.isDisplayed
+import com.app.airvaultandroid.activities.ForgotPasswordActivity
 import org.junit.Test
 import org.junit.runner.RunWith
 
@@ -57,6 +59,23 @@ class AuthValidationTest {
             type(R.id.etConfirmPassword, "secret456")
             tap(R.id.btnRegister)
             assertError(R.id.etConfirmPassword, "Passwords do not match")
+        }
+    }
+
+    @Test
+    fun forgotPasswordRejectsInvalidEmail() {
+        ActivityScenario.launch(ForgotPasswordActivity::class.java).use {
+            type(R.id.etEmail, "wrong")
+            tap(R.id.btnReset)
+            assertError(R.id.etEmail, "Enter a valid email address")
+        }
+    }
+
+    @Test
+    fun registerLinkOpensRegistration() {
+        ActivityScenario.launch(LoginActivity::class.java).use {
+            tap(R.id.tvRegister)
+            onView(withId(R.id.etName)).check(matches(isDisplayed()))
         }
     }
 }

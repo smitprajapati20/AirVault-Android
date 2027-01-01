@@ -28,7 +28,7 @@ class SessionManager {
                     onResult(null, "Account profile not found. Contact support.")
                 } else if (doc.getString("status") != "active") {
                     logout()
-                    onResult(null, "This account is disabled.")
+                    onResult(null, "This account is suspended.")
                 } else {
                     onResult(
                         User(
